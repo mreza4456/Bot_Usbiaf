@@ -31,9 +31,11 @@ export function propToText(p: any): string | null {
       return p.checkbox ? "✅" : "❌";
     case "people":
       return p.people.map((u: any) => u.name ?? u.id).join(", ") || null;
-    case "url":
+        case "url":
     case "email":
-          case "rollup": {
+    case "phone_number":
+      return p[p.type] ?? null;
+    case "rollup": {
       const r = p.rollup;
       if (!r) return null;
       if (r.type === "number") return r.number != null ? String(r.number) : null;
@@ -44,8 +46,6 @@ export function propToText(p: any): string | null {
       }
       return null;
     }
-    case "phone_number":
-      return p[p.type] ?? null;
     case "formula": {
       const f = p.formula;
       return f?.[f.type] != null ? String(f[f.type]) : null;

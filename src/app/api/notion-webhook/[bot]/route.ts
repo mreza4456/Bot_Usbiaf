@@ -187,6 +187,20 @@ values["status_emoji"] = statusEmoji(
   propToText(page.properties["Status"]) ?? undefined
 );
 
+// Alias: nama kolom panjang (berisi kode emoji) -> placeholder pendek
+const ALIASES: Record<string, string> = {
+  Bluesky: "Bluesky Report",
+  Instagram: "Instagram Report",
+  Tiktok: "Tiktok Report",
+  Twitter: "Twitter Report",
+  Youtube: "Youtube Report",
+};
+for (const [short, match] of Object.entries(ALIASES)) {
+  const name = Object.keys(page.properties).find((n) =>
+    n.toLowerCase().includes(match.toLowerCase())
+  );
+  if (name && values[name]) values[short] = values[name];
+}
 
 const progRaw = propToText(page.properties["Progression %"]);
 const txt = (progRaw ?? "").trim();
