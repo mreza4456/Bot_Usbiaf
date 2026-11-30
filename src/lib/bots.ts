@@ -58,10 +58,7 @@ admin: {
   chatId: process.env.TELEGRAM_CHAT_ID_ADMIN,
   listMultiSelect: true,
  template: [
-  "🗂️ <b>Admin Report</b>",
-  "{Report Date}",
-  "",
-  "👤 Priority Task: <b>{Priority Task}</b>",
+  "🗂️ <b>{Priority Task}</b> Report</b> {Report Date}",
   "",
   "{Social Media Manager}",
   "",
