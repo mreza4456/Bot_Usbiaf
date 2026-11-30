@@ -5,7 +5,8 @@ export type BotConfig = {
   emoji: string;
   token?: string;
   chatId?: string;
-  template?: string; // opsional
+  template?: string;
+  listMultiSelect?: boolean; // true = multi-select tampil sebagai list
   fields: Field[];
 };
 export const BOTS: Record<string, BotConfig> = {
@@ -55,30 +56,34 @@ admin: {
   emoji: "🗂️",
   token: process.env.TELEGRAM_TOKEN_ADMIN,
   chatId: process.env.TELEGRAM_CHAT_ID_ADMIN,
-  template: [
-    "🗂️ <b>Admin Report</b>",
-    "{Report Date}",
-    "",
-    "👤 Priority Task: <b>{Priority Task}</b>",
-    "Social Media Manager: {Social Media Manager}",
-    "Portofolio Manager: {Portofolio Manager}",
-    "",
-    "<b>Operational Task</b>",
-    "{Operational Task}",
-    "",
-    "<b>End of Day Task</b>",
-    "{End of Day Task Report}",
-    "",
-    "<b>Social Media</b>",
-    "Bluesky: {Bluesky}",
-    "Instagram: {Instagram}",
-    "TikTok: {Tiktok}",
-    "Twitter: {Twitter}",
-    "YouTube: {Youtube}",
-    "",
-    "<b>Review and Evaluation</b>",
-    "{Review and Evaluation}",
-  ].join("\n"),
+  listMultiSelect: true,
+ template: [
+  "🗂️ <b>Admin Report</b>",
+  "{Report Date}",
+  "",
+  "👤 Priority Task: <b>{Priority Task}</b>",
+  "",
+  "{Social Media Manager}",
+  "",
+  "{Portofolio Manager}",
+  "",
+  "{Operational Task}",
+  "",
+  "{End of Day Task Report}",
+  "",
+  "{Bluesky}",
+  "",
+  "{Instagram}",
+  "",
+  "{Tiktok}",
+  "",
+  "{Twitter}",
+  "",
+  "{Youtube}",
+  "",
+  "<b>Review and Evaluation</b>",
+  "{Review and Evaluation}",
+].join("\n"),
   fields: [],
 },
   programmer: {

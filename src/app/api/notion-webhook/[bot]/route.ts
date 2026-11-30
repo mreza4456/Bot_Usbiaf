@@ -195,11 +195,35 @@ const ALIASES: Record<string, string> = {
   Twitter: "Twitter Report",
   Youtube: "Youtube Report",
 };
-for (const [short, match] of Object.entries(ALIASES)) {
-  const name = Object.keys(page.properties).find((n) =>
-    n.toLowerCase().includes(match.toLowerCase())
-  );
-  if (name && values[name]) values[short] = values[name];
+if (bot.listMultiSelect) {
+  // Multi-select -> judul + list
+  for (const [name, prop] of Object.entries<any>(page.properties)) {
+    if (prop.type !== "multi_select") continue;
+    const items: string[] = (prop.multi_select ?? []).map((s: any) => s.name);
+    if (items.length === 0) {
+      delete values[name];
+      continue;
+    }
+    // ":bluesky-icon: — Bluesky Report" -> "Bluesky Report"
+    const label = name.replace(/^:[^:\s]+:\s*[—-]?\s*/, "").trim();
+    values[name] =
+      `<b>${esc(label)}</b>\n` + items.map((i) => `- ${esc(i)}`).join("\n");
+  }
+
+  // Alias nama kolom panjang -> placeholder pendek
+  const ALIASES: Record<string, string> = {
+    Bluesky: "Bluesky Report",
+    Instagram: "Instagram Report",
+    Tiktok: "Tiktok Report",
+    Twitter: "Twitter Report",
+    Youtube: "Youtube Report",
+  };
+  for (const [short, match] of Object.entries(ALIASES)) {
+    const name = Object.keys(page.properties).find((n) =>
+      n.toLowerCase().includes(match.toLowerCase())
+    );
+    if (name && values[name]) values[short] = values[name];
+  }
 }
 
 const progRaw = propToText(page.properties["Progression %"]);
