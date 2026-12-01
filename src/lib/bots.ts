@@ -86,6 +86,24 @@ admin: {
 ].join("\n"),
   fields: [],
 },
+adminWeekly: {
+  name: "Admin Weekly Report",
+  emoji: "📅",
+  token: process.env.TELEGRAM_TOKEN_ADMIN,      // sama
+  chatId: process.env.TELEGRAM_CHAT_ID_ADMIN,   // sama
+  listMultiSelect: true,
+  template: [
+    "📅 <b>Weekly Report</b>",
+    "{Report Date}",
+    "",
+    "<b>{Weekly Goals}</b>",
+    "",
+    "{Achievements}",
+    "",
+    "{Next Week Plan}",
+  ].join("\n"),
+  fields: [],
+},
   programmer: {
     name: "Programmer Report",
     emoji: "💻",
