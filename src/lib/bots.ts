@@ -61,7 +61,7 @@ admin: {
   "🗂️ <b>Admin Report</b>",
   "{Report Date}",
   "",
-  "👤 Priority Task: <b>{Priority Task}</b>",
+  "<b>{Priority Task}</b>",
   "",
   "{Social Media Manager}",
   "",
