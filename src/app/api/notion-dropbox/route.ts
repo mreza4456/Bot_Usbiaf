@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
-import { propToFiles } from "@/lib/notion";
+import { propToFiles, propToText } from "@/lib/notion";
 import { saveFilesToDropbox } from "@/lib/dropbox";
+import { buildFolder } from "@/lib/folder";
 
 export const runtime = "nodejs";
 export const maxDuration = 300; // Vercel Hobby maksimal 60 (ubah juga BUDGET_MS)
@@ -26,7 +27,19 @@ export async function POST(req: NextRequest) {
   }
 
   // Satu folder per halaman: /Laporan/<id tanpa tanda hubung>
-  const folder = `${DROPBOX_FOLDER}/${String(page.id).replace(/-/g, "")}`;
+
+
+// judul halaman untuk placeholder {title}
+const titleProp: any = Object.values<any>(page.properties).find(
+  (p) => p.type === "title"
+);
+const title = propToText(titleProp) ?? "tanpa-judul";
+
+const folder = buildFolder(
+  process.env.DROPBOX_FOLDER_TEMPLATE ?? "/Laporan/{id}",
+  page,
+  { title }
+);
   const stamp = new Date().toISOString().slice(0, 10);
 
   const items = files.map((f, i) => ({
