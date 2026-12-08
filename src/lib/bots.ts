@@ -63,7 +63,6 @@ export const BOTS: Record<string, BotConfig> = {
       "<b>{PIC}</b>",
       "",
       "<b>Priority Tasks</b>",
-        "",
       "{Priority Tasks}",
       "",
       "{Social Media Manager}",
